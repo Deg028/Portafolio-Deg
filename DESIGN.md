@@ -124,7 +124,7 @@ The site is an original save-game manager. A warm, dot-stippled console plastic 
 
 The retro sensibility comes from Deg's own projects (a Pokédex, a Nintendo fan site, a retro music player), so it is rendered as hardware and inventory, not as pixel-art wallpaper. Silkscreen is the only pixel element besides the hand-built portrait sprite, and it is reserved for headings. The cartridge silhouette is original: no console-maker marks, logos or trade dress. The developer-portfolio defaults (greeting hero, typed role, terminal window, equal card grid) and the earlier red-and-yellow pixel layout are rejected.
 
-Motion is physical and pointer-led: cartridges tilt toward the cursor with a moving label glare, lift on hover, seat into their slot on selection, and the preview screen wipes in. Opening a cartridge runs a cross-document view transition from its label screenshot to the project page screenshot. All of it collapses under reduced motion.
+Motion is physical and pointer-led: cartridges tilt toward the cursor with a moving label glare, lift on hover, seat into their slot on selection, and the preview screen wipes in. Opening a cartridge runs a cross-document view transition from its label screenshot to the project page screenshot. On the first home visit of a session the console boots: each cartridge drops into its drawn slot in order and the capacity meter fills block by block. Switching theme powers the screen on like a CRT, from a point at the toggle to a horizontal line to the full screen with a brief brightness flash. All of it collapses under reduced motion.
 
 **Key Characteristics:**
 - Dot-stippled console plastic ground; cream panels and plum bays as the only two surfaces.
@@ -160,13 +160,13 @@ A warm console palette: beige plastic, cream bezels, plum card bays and four pri
 - **Paper Fixed** (#f6f0e2): the "Provisional" flag on placeholder screenshots, fixed across themes.
 
 ### Named Rules
-**The One Hot Rule.** #ff5a1f marks only the selected cartridge, the focus outline on ordinary controls, the "Bloque" marker and the primary-button hover. Cartridge keyboard focus is a Bay Ink outline so it never reads as selection. If two things on screen are orange and neither is selected or focused, one of them is wrong.
+**The One Hot Rule.** #ff5a1f marks only the selected cartridge, the focus outline on ordinary controls, the "Bloque" marker and the primary-button hover. Cartridge keyboard focus is a Bay Ink outline so it never reads as selection. The favicon's orange label is the one approved exception: off the page it shows "the selected cartridge" as the site's mark. If two things on screen are orange and neither is selected or focused, one of them is wrong.
 
 **The Printed Label Rule.** Label inks (mustard, teal, brick, plum) and contact gold are fixed across themes, like ink printed on plastic; only the console surfaces and text change between day and night.
 
 ## Typography
 
-**Display Font:** Silkscreen (700; fallback ui-monospace). A bitmap face for headings only.
+**Display Font:** Silkscreen (700; fallback ui-monospace). A bitmap face for headings only; the 700 woff2 is preloaded so the strip and bay titles do not swap in late.
 **Body Font:** Chivo Variable (fallback Chivo, system-ui). Sturdy, slightly mechanical grotesque, set with tabular figures site-wide.
 **Label / Mono Font:** Chivo Mono (400/500; fallback ui-monospace, Cascadia Mono). Every data label, slot number, meter readout and keyboard hint.
 
@@ -223,10 +223,19 @@ A single ruled bar: mustard avatar tile with the pixel portrait, "Deg" in Silksc
 A link shaped as a game card at 0.72 aspect: dark shell with notch, grip ridges, a printed label in its label ink (real screenshot, mono slot number, two-line title, mono stack) and a gold contact strip. Hover / focus lifts 8px and deepens the drop shadow; a fine pointer tilts it up to ±8° Y and ±6° X with a soft-light glare following the cursor. Selected adds the 3px hot inset ring and a 0.42s transform-only "seat" drop. Keyboard focus is a separate 3px Bay Ink outline offset 4px on the anchor, so focus and selection stay distinguishable.
 
 ### Free Slot
-The empty silhouette of a cartridge: Bay Cell fill, 2px dashed Bay Rule border, same notch, mono slot number and uppercase "Libre".
+The empty silhouette of a cartridge: Bay Cell fill, 2px dashed Bay Rule border, same notch, mono slot number and uppercase "Libre". The same dashed silhouette is drawn behind every occupied slot, so a cartridge always sits in a visible slot and the slot shows empty while the cartridge boots in.
 
 ### Capacity Meter
-A row of 14px outlined blocks with 5px gaps; used blocks fill mustard. A bold count plus a mono "libres" readout sits below.
+A row of 14px outlined blocks with 5px gaps; used blocks fill mustard. A bold count plus a mono "libres" readout sits below. During boot, used blocks fill in two steps, one after another, trailing the cartridges.
+
+### Boot Entrance (signature motion)
+First home visit per session only: skipped under reduced motion, when the visitor arrives from another page of the site, and in print. Each cartridge drops 40px, fades in, overshoots 5px with a 0.97 vertical squash and settles (0.62s, ease-out), starting 160ms in and staggered 110ms per slot. Used meter blocks fill from 460ms on the same 110ms beat.
+
+### Theme Power-On (signature motion)
+The new theme is revealed from a point at the theme switch, opens into a full-width 2px line (held from 28% to 40% of the run), then expands to the full screen. A brightness flash peaks on the line (1.8 into dark, 1.2 into light, softer so cream does not burn) over 620ms. Reduced motion gets a 0.2s opacity fade; browsers without View Transitions get a 0.4s color crossfade.
+
+### Favicon
+A 16×16 pixel cartridge on a hard pixel grid: plum shell with grip ridges, Select Hot label carrying an ink `</>`, gold pins. Under a dark browser scheme the shell and ridges lighten (#4a4058 / #7a6d8c). The .ico and apple-touch-icon are drawn from the same pixels.
 
 ### Preview Screen
 A cream panel showing the selected cartridge: Silkscreen title with a hot "Bloque" square, 16:10 screenshot in a 2px ruled frame, registered spec row, and actions. On change the screenshot wipes down from a bright, desaturated flash and the title and spec rise 8px.
@@ -246,6 +255,7 @@ The portrait as a saved game: a small notched plum card with a mustard portrait 
 - **Do** set every machine-readable value (slot numbers, stacks, levels, counts) in Chivo Mono.
 - **Do** keep every cartridge a plain link to its project page so the bay works without JavaScript, and gate tilt and glare behind `(hover: hover) and (pointer: fine)` and reduced motion.
 - **Do** use the notched-corner clip for anything that stands for a card, slot or save.
+- **Do** keep entrance motion to one boot per session; never replay the boot on in-site navigation or under reduced motion.
 
 ### Don't:
 - **Don't** add console-maker logos, marks or trade dress to cartridges; the silhouette stays original.

@@ -52,17 +52,63 @@ const links = [
 
   applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light')
 
-  toggle?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
-    // La transición de color solo dura el cambio de tema y luego se retira,
-    // para no pisar las transiciones de los componentes.
-    root.classList.add('theme-shift')
-    applyTheme(next)
-    window.setTimeout(() => root.classList.remove('theme-shift'), 450)
+  function save(theme: string) {
     try {
-      localStorage.setItem('deg-portfolio-theme', next)
+      localStorage.setItem('deg-portfolio-theme', theme)
     } catch (error) {
       console.error('No se pudo guardar la preferencia de tema.', error)
     }
+  }
+
+  let current: ViewTransition | null = null
+
+  toggle?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    save(next)
+
+    // Sin View Transitions: fundido de color que se retira solo, para no pisar
+    // las transiciones de los componentes.
+    if (!document.startViewTransition) {
+      root.classList.add('theme-shift')
+      applyTheme(next)
+      window.setTimeout(() => root.classList.remove('theme-shift'), 450)
+      return
+    }
+
+    // Como encender la pantalla de una consola: el tema nuevo nace como un punto en el
+    // botón, se abre en una línea horizontal y luego cubre toda la pantalla.
+    const box = toggle.getBoundingClientRect()
+    const x = Math.round(box.left + box.width / 2)
+    const y = Math.round(box.top + box.height / 2)
+    const w = window.innerWidth
+    const h = window.innerHeight
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    root.classList.add('theme-vt')
+    const transition = document.startViewTransition(() => applyTheme(next))
+    current = transition
+    transition.ready
+      .then(() => {
+        // Con movimiento reducido, el CSS hace un fundido breve sin desplazamiento.
+        if (reduced) return
+        const point = `inset(${y}px ${w - x}px ${h - y}px ${x}px)`
+        const line = `inset(${y - 1}px 0px ${h - y - 1}px 0px)`
+        // El destello es menor al pasar a claro para no quemar el texto sobre crema.
+        const flash = next === 'dark' ? 1.8 : 1.2
+        root.animate(
+          [
+            { clipPath: point, filter: 'brightness(1)', offset: 0, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+            { clipPath: line, filter: `brightness(${flash})`, offset: 0.28, easing: 'linear' },
+            { clipPath: line, filter: `brightness(${(flash + 1) / 2})`, offset: 0.4, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+            { clipPath: 'inset(0px 0px 0px 0px)', filter: 'brightness(1)', offset: 1 },
+          ],
+          { duration: 620, easing: 'linear', pseudoElement: '::view-transition-new(root)' },
+        )
+      })
+      .catch(() => {})
+    // Si llega otro clic a mitad de camino, solo la última transición retira la clase.
+    transition.finished.finally(() => {
+      if (current === transition) root.classList.remove('theme-vt')
+    })
   })
 </script>

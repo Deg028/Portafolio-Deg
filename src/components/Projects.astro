@@ -10,6 +10,20 @@ const first = projects[0]
 ---
 
 <section id="proyectos" class="console" aria-labelledby="bay-title">
+  <!-- Primera visita de la sesión: los cartuchos entran en sus ranuras. Se decide antes de
+       pintar; si el script falla o hay movimiento reducido, todo aparece directamente. -->
+  <script is:inline>
+    ;(function () {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        if (sessionStorage.getItem('deg-boot')) return
+        sessionStorage.setItem('deg-boot', '1')
+        // Al volver desde otra página del sitio corre la transición entre páginas; no se suma la entrada.
+        if (document.referrer && new URL(document.referrer).origin === location.origin) return
+        document.documentElement.classList.add('boot')
+      } catch (error) {}
+    })()
+  </script>
   <div class="bay">
     <div class="bay-head">
       <h2 id="bay-title" class="bay-title">Ranura 1 <span>Tarjeta de memoria · Proyectos</span></h2>
@@ -22,7 +36,7 @@ const first = projects[0]
       projects.length ? (
         <ul class="bay-grid" role="list">
           {projects.map((project, index) => (
-            <li>
+            <li style={`--i: ${index}`}>
               <Cartridge project={project} selected={index === 0} />
             </li>
           ))}
@@ -40,7 +54,7 @@ const first = projects[0]
 
     <div class="bay-capacity">
       <span class="bay-meter" aria-hidden="true" style={`--blocks: ${capacity}`}>
-        {Array.from({ length: capacity }, (_, i) => <i class:list={{ used: i < projects.length }} />)}
+        {Array.from({ length: capacity }, (_, i) => <i class:list={{ used: i < projects.length }} style={i < projects.length ? `--i: ${i}` : undefined} />)}
       </span>
       <p><strong>{projects.length} de {capacity} bloques usados</strong> <span>{capacity - projects.length} libres para lo que sigue</span></p>
     </div>

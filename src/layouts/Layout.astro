@@ -5,6 +5,7 @@ import '@fontsource-variable/chivo/wght.css'
 import '@fontsource/chivo-mono/latin-400.css'
 import '@fontsource/chivo-mono/latin-500.css'
 import '../styles/global.css'
+import silkscreenBold from '@fontsource/silkscreen/files/silkscreen-latin-700-normal.woff2?url'
 
 const { title, description, image = '/og.png' } = Astro.props
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined
@@ -39,7 +40,10 @@ const person = {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#cfc6b4" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href={silkscreenBold} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <!-- Antes de pintar: aplica el tema guardado y marca que hay JS. -->

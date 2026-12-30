@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T03:56:35+00:00",
+  "generatedAt": "2026-12-30T04:34:35+00:00",
   "title": "Design System: Deg · Portafolio",
   "extensions": {
     "colorMeta": {
@@ -441,9 +441,29 @@
         "purpose": "Button and nav background and color changes."
       },
       {
+        "name": "boot-insert",
+        "value": "insert 0.62s var(--ease-out) both; delay calc(160ms + var(--i) * 110ms); translateY(-40px) opacity 0 -> 30% opacity 1 -> 62% translateY(5px) scaleY(0.97) -> 82% translateY(-1px) -> rest",
+        "purpose": "First home visit per session (html.boot, sessionStorage flag; skipped under reduced motion, same-origin referrer and print): cartridges drop into their drawn slots in order."
+      },
+      {
+        "name": "boot-fill-block",
+        "value": "fill-block 0.2s steps(2, end) both; delay calc(460ms + var(--i) * 110ms); from Bay Rule outline, transparent",
+        "purpose": "Used capacity blocks filling in sequence after the cartridges during boot."
+      },
+      {
+        "name": "theme-power-on",
+        "value": "620ms linear on ::view-transition-new(root); clip-path point at toggle (0, ease cubic-bezier(0.3, 0, 0.2, 1)) -> 2px full-width line with brightness(flash) (0.28, linear) -> line at brightness((flash+1)/2) (0.4, cubic-bezier(0.22, 1, 0.36, 1)) -> inset(0) brightness(1) (1); flash 1.8 to dark, 1.2 to light; old/new root animation none, mix-blend-mode normal",
+        "purpose": "Theme switch via document.startViewTransition, like a CRT powering on from the toggle."
+      },
+      {
+        "name": "theme-fade",
+        "value": "opacity 0 -> 1, 0.2s ease-out",
+        "purpose": "Theme switch under reduced motion."
+      },
+      {
         "name": "theme-shift",
         "value": "background-color, border-color, color 0.4s ease",
-        "purpose": "Applied only during a theme toggle, then removed."
+        "purpose": "Theme switch fallback without View Transitions; applied during the toggle, then removed."
       },
       {
         "name": "view-transition",
@@ -454,6 +474,24 @@
         "name": "reduced-motion",
         "value": "durations 0.01ms; view transitions off; no lift",
         "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "brandMarks": [
+      {
+        "name": "favicon",
+        "files": [
+          "public/favicon.svg",
+          "public/favicon.ico",
+          "public/apple-touch-icon.png"
+        ],
+        "description": "16x16 pixel cartridge, crispEdges: shell #2b2732 with ridges #5a5068 (dark scheme #4a4058 / #7a6d8c), label #ff5a1f with </> in #221f2a, pins #c9a44a. Approved exception to the One Hot rule."
+      }
+    ],
+    "fontLoading": [
+      {
+        "name": "silkscreen-700-preload",
+        "value": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin>",
+        "purpose": "Avoid late swap of Silkscreen headings in the first viewport."
       }
     ],
     "breakpoints": [
@@ -540,7 +578,7 @@
   ],
   "narrative": {
     "northStar": "Tarjeta de memoria",
-    "overview": "The site is an original save-game manager. A warm, dot-stippled console plastic is the ground; recessed plum bays hold the work; each project is a game-card cartridge (corner notch, grip ridges, printed label, gold contact strip) that the visitor selects and opens like a saved game. Cream panels sit on the plastic with drawn 2px ink rules, the way a handheld's printed bezel frames its screen. Data reads like a console menu: monospace labels, block meters, slot numbers, \"3 de 15 bloques usados\".\n\nThe retro sensibility comes from Deg's own projects (a Pokédex, a Nintendo fan site, a retro music player), so it is rendered as hardware and inventory, not as pixel-art wallpaper. Silkscreen is the only pixel element besides the hand-built portrait sprite, and it is reserved for headings. The cartridge silhouette is original: no console-maker marks, logos or trade dress. The developer-portfolio defaults (greeting hero, typed role, terminal window, equal card grid) and the earlier red-and-yellow pixel layout are rejected.\n\nMotion is physical and pointer-led: cartridges tilt toward the cursor with a moving label glare, lift on hover, seat into their slot on selection, and the preview screen wipes in. Opening a cartridge runs a cross-document view transition from its label screenshot to the project page screenshot. All of it collapses under reduced motion.",
+    "overview": "The site is an original save-game manager. A warm, dot-stippled console plastic is the ground; recessed plum bays hold the work; each project is a game-card cartridge (corner notch, grip ridges, printed label, gold contact strip) that the visitor selects and opens like a saved game. Cream panels sit on the plastic with drawn 2px ink rules, the way a handheld's printed bezel frames its screen. Data reads like a console menu: monospace labels, block meters, slot numbers, \"3 de 15 bloques usados\".\n\nThe retro sensibility comes from Deg's own projects (a Pokédex, a Nintendo fan site, a retro music player), so it is rendered as hardware and inventory, not as pixel-art wallpaper. Silkscreen is the only pixel element besides the hand-built portrait sprite, and it is reserved for headings. The cartridge silhouette is original: no console-maker marks, logos or trade dress. The developer-portfolio defaults (greeting hero, typed role, terminal window, equal card grid) and the earlier red-and-yellow pixel layout are rejected.\n\nMotion is physical and pointer-led: cartridges tilt toward the cursor with a moving label glare, lift on hover, seat into their slot on selection, and the preview screen wipes in. Opening a cartridge runs a cross-document view transition from its label screenshot to the project page screenshot. On the first home visit of a session the console boots: each cartridge drops into its drawn slot in order and the capacity meter fills block by block. Switching theme powers the screen on like a CRT, from a point at the toggle to a horizontal line to the full screen with a brief brightness flash. All of it collapses under reduced motion.",
     "keyCharacteristics": [
       "Dot-stippled console plastic ground; cream panels and plum bays as the only two surfaces.",
       "2px ink rules draw every panel, cell and spec row; borders do the work shadows usually do.",
@@ -552,7 +590,7 @@
     "rules": [
       {
         "name": "The One Hot Rule",
-        "body": "#ff5a1f marks only the selected cartridge, the focus outline on ordinary controls, the \"Bloque\" marker and the primary-button hover. Cartridge keyboard focus is a Bay Ink outline so it never reads as selection. If two things on screen are orange and neither is selected or focused, one of them is wrong.",
+        "body": "#ff5a1f marks only the selected cartridge, the focus outline on ordinary controls, the \"Bloque\" marker and the primary-button hover. Cartridge keyboard focus is a Bay Ink outline so it never reads as selection. The favicon's orange label is the one approved exception: off the page it shows \"the selected cartridge\" as the site's mark. If two things on screen are orange and neither is selected or focused, one of them is wrong.",
         "section": "colors"
       },
       {
@@ -587,7 +625,8 @@
       "**Do** reserve #ff5a1f for the selected cartridge, focus outlines on ordinary controls and the primary-button hover; cartridge focus uses a 3px Bay Ink outline offset 4px.",
       "**Do** set every machine-readable value (slot numbers, stacks, levels, counts) in Chivo Mono.",
       "**Do** keep every cartridge a plain link to its project page so the bay works without JavaScript, and gate tilt and glare behind `(hover: hover) and (pointer: fine)` and reduced motion.",
-      "**Do** use the notched-corner clip for anything that stands for a card, slot or save."
+      "**Do** use the notched-corner clip for anything that stands for a card, slot or save.",
+      "**Do** keep entrance motion to one boot per session; never replay the boot on in-site navigation or under reduced motion."
     ],
     "donts": [
       "**Don't** add console-maker logos, marks or trade dress to cartridges; the silhouette stays original.",
@@ -601,6 +640,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "73600b88b25870381648ed7853b44c78880cb3ed7e710cc2da0b5cc4bc169c40"
+    "digest": "5c1c85b608e57d31f6c5e4cf385145538d8ff575eea667cbe99f29c23551760f"
   }
 }

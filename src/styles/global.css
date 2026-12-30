@@ -777,6 +777,60 @@ html {
   }
 }
 
+/* Ranura dibujada detrás de cada cartucho: se ve vacía mientras el cartucho entra. */
+.bay-grid > li:not(.slot-free) {
+  position: relative;
+}
+
+.bay-grid > li:not(.slot-free)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--bay-line);
+  border-radius: 8px;
+  background: var(--bay-cell);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+/* Primera visita: cada cartucho baja y encaja en su ranura, en orden; el medidor
+   se llena al mismo ritmo. Solo con la clase .boot (script previo al pintado). */
+.boot .bay-grid li .cart {
+  animation: insert 0.62s var(--ease-out) both;
+  animation-delay: calc(160ms + var(--i, 0) * 110ms);
+}
+
+.boot .bay-meter i.used {
+  animation: fill-block 0.2s steps(2, end) both;
+  animation-delay: calc(460ms + var(--i, 0) * 110ms);
+}
+
+@keyframes insert {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  30% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(5px) scaleY(0.97);
+  }
+  82% {
+    transform: translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fill-block {
+  from {
+    border-color: var(--bay-line);
+    background: transparent;
+  }
+}
+
 /* ---------- Pantalla: la partida seleccionada ---------- */
 .screen {
   min-width: 0;
@@ -1416,6 +1470,29 @@ html {
   list-style: none;
 }
 
+/* ---------- Cambio de tema: la pantalla se enciende desde el botón ---------- */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-vt::view-transition-new(root) {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-vt::view-transition-new(root) {
+    animation: theme-fade 0.2s ease-out;
+  }
+}
+
+@keyframes theme-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ---------- Transiciones entre páginas ---------- */
 @view-transition {
   navigation: auto;
@@ -1759,6 +1836,11 @@ html {
   .bay::after,
   .contact-save {
     display: none;
+  }
+
+  .boot .bay-grid li .cart,
+  .boot .bay-meter i.used {
+    animation: none;
   }
 
   .strip-nav,
