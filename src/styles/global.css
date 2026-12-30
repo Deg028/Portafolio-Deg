@@ -80,6 +80,8 @@ html {
 
 body {
   margin: 0;
+  /* Con viewport-fit=cover: nada queda bajo el notch al girar el teléfono. */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   min-height: 100vh;
   background-color: var(--plastic);
   background-image: radial-gradient(var(--plastic-dot) 1px, transparent 1.2px);
@@ -466,6 +468,29 @@ html {
   font-size: 0.78rem;
 }
 
+.hint-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-tap,
+.hint-row,
+.no-js .bay-hint {
+  display: none;
+}
+
+/* Pantallas táctiles: sin teclado a la vista, se toca para elegir y otra vez para abrir. */
+@media (hover: none) {
+  .hint-keys {
+    display: none;
+  }
+
+  .hint-tap {
+    display: inline;
+  }
+}
+
 .bay-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -733,14 +758,37 @@ html {
   pointer-events: none;
 }
 
-.cart:hover,
-.cart:focus-visible {
-  --lift: -8px;
+.cart {
+  -webkit-tap-highlight-color: transparent;
 }
 
-.cart:hover,
 .cart:focus-visible {
+  --lift: -8px;
+
   filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.4));
+}
+
+/* La elevación al pasar el puntero solo existe con ratón: en pantallas táctiles el
+   :hover se queda pegado después de tocar. */
+@media (hover: hover) {
+  .cart:hover {
+    --lift: -8px;
+
+    filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.4));
+  }
+}
+
+/* Al tocar: el cartucho se hunde un poco en la ranura. */
+@media (hover: none) {
+  .cart:active {
+    --lift: 3px;
+
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35));
+  }
+
+  .cart:active .cart-shell {
+    transition-duration: 0.08s;
+  }
 }
 
 .cart.is-tilting .cart-glare {
@@ -1302,7 +1350,7 @@ html {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
-  padding: 20px 4px 32px;
+  padding: 20px 4px max(32px, calc(16px + env(safe-area-inset-bottom)));
   color: var(--ink-2);
   font-family: var(--mono);
   font-size: 0.82rem;
@@ -1632,21 +1680,56 @@ html.theme-vt::view-transition-new(root) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* En pantallas angostas cada cartucho abre su página directamente. */
-  .screen {
+  .console {
+    gap: 16px;
+  }
+
+  /* Tableta: retícula de 3; solo se ven los bloques libres que completan la última fila. */
+  .bay-grid .slot-free:not(.slot-free--fill) {
     display: none;
   }
 
+  /* El cartucho ya muestra la captura (y es el que viaja a la página del proyecto):
+     la pantalla se queda con lo que el cartucho no dice. */
   .cart-shot img {
     view-transition-name: var(--vt, none);
   }
 
-  .bay-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .preview-shot {
+    display: none;
   }
 
-  .slot-free--extra {
+  .screen {
+    padding: 18px;
+  }
+
+  .preview {
+    gap: 14px;
+  }
+
+  .preview-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .preview-actions .btn {
+    justify-content: center;
+  }
+
+  .preview-actions .btn-primary {
+    grid-column: 1 / -1;
+  }
+
+  .preview-actions .btn kbd {
     display: none;
+  }
+
+  .strip-sep--last {
+    display: none;
+  }
+
+  .strip-status {
+    flex-basis: 100%;
   }
 
   .cart-title {
@@ -1696,14 +1779,6 @@ html.theme-vt::view-transition-new(root) {
     font-size: 0.9rem;
   }
 
-  .strip-sep--last {
-    display: none;
-  }
-
-  .strip-status {
-    flex-basis: 100%;
-  }
-
   .game-more ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1739,13 +1814,50 @@ html.theme-vt::view-transition-new(root) {
     padding: 16px 16px 44px;
   }
 
+  /* Teléfono: los cartuchos forman una fila que se desliza, como el menú de una consola;
+     el que queda al inicio es el elegido (el último, al llegar al tope). */
   .bay-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --cw: min(50vw, 52svh);
+
+    position: relative;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--cw);
     gap: 14px;
+    margin-inline: -16px;
+    padding: 12px 16px 16px;
+    scroll-padding-inline: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
-  .bay-hint {
+  .bay-grid::-webkit-scrollbar {
     display: none;
+  }
+
+  .bay-grid > li {
+    scroll-snap-align: start;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .js .bay-grid > li:not(:has(.is-selected)) {
+    transform: scale(0.9);
+  }
+
+  /* El medidor ya cuenta los bloques libres; en la fila solo estorban. */
+  .bay-grid .slot-free {
+    display: none;
+  }
+
+  .hint-keys,
+  .hint-tap {
+    display: none;
+  }
+
+  .hint-row {
+    display: inline;
   }
 
   .profile-card {
@@ -1778,6 +1890,39 @@ html.theme-vt::view-transition-new(root) {
 
   .project-form {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Teléfono en horizontal: la franja se compacta para dejar ver los cartuchos. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .strip {
+    margin-top: 10px;
+  }
+
+  .strip-id {
+    padding-block: 4px;
+  }
+
+  .strip-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .strip-name {
+    font-size: 1.6rem;
+  }
+
+  .strip-role {
+    padding-block: 4px;
+  }
+
+  .strip-nav a,
+  .strip-cv {
+    min-height: 44px;
+  }
+
+  .console {
+    margin-top: 16px;
   }
 }
 

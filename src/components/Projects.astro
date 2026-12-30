@@ -6,6 +6,8 @@ import Icon from './Icon.astro'
 import ProjectAdmin from './ProjectAdmin.astro'
 
 const free = Array.from({ length: capacity - projects.length }, (_, i) => String(projects.length + i + 1).padStart(2, '0'))
+// Bloques libres que completan la última fila de 3 (los únicos visibles en tableta).
+const fullRows = Math.ceil(projects.length / 3) * 3
 const first = projects[0]
 ---
 
@@ -27,7 +29,11 @@ const first = projects[0]
   <div class="bay">
     <div class="bay-head">
       <h2 id="bay-title" class="bay-title">Ranura 1 <span>Tarjeta de memoria · Proyectos</span></h2>
-      <p class="bay-hint" aria-hidden="true">Flechas para elegir · <kbd>Enter</kbd> para abrir</p>
+      <p class="bay-hint" aria-hidden="true">
+        <span class="hint-keys">Flechas para elegir · <kbd>Enter</kbd> para abrir</span>
+        <span class="hint-tap">Toca para elegir · otra vez para abrir</span>
+        <span class="hint-row">Desliza o toca para elegir</span>
+      </p>
     </div>
 
     {import.meta.env.DEV && <ProjectAdmin />}
@@ -41,7 +47,7 @@ const first = projects[0]
             </li>
           ))}
           {free.map((number, index) => (
-            <li class:list={['slot-free', { 'slot-free--extra': index > 0, 'slot-free--overflow': projects.length + index >= visibleSlots }]} aria-hidden="true">
+            <li class:list={['slot-free', { 'slot-free--extra': index > 0, 'slot-free--fill': projects.length + index < fullRows, 'slot-free--overflow': projects.length + index >= visibleSlots }]} aria-hidden="true">
               <span class="slot-num">{number}</span>
               <span class="slot-label">Libre</span>
             </li>
@@ -128,9 +134,69 @@ const first = projects[0]
     }
   }
 
+  // Teléfono: la fila se desliza y el cartucho que queda al inicio es el elegido (el último,
+  // cuando la fila llega al tope). Se mide con offsetLeft para no depender de la escala de
+  // los cartuchos no elegidos.
+  const row = document.querySelector<HTMLElement>('.bay-grid')
+  const rowMode = window.matchMedia('(max-width: 640px)')
+  // Sin puntero que flote (táctil) o en la fila: el primer toque elige, el segundo abre.
+  const noHover = window.matchMedia('(hover: none)')
+  let settleTimer = 0
+
+  const startOf = (cart: HTMLElement) =>
+    Math.min(cart.parentElement!.offsetLeft - parseFloat(getComputedStyle(row!).scrollPaddingInlineStart || '0'), row!.scrollWidth - row!.clientWidth)
+
+  function bringToStart(cart: HTMLElement) {
+    if (!row) return
+    row.scrollTo({ left: startOf(cart), behavior: reduced.matches ? 'auto' : 'smooth' })
+  }
+
+  function chosen() {
+    if (!row) return undefined
+    let best: HTMLAnchorElement | undefined
+    let distance = Infinity
+    for (const cart of carts) {
+      const gap = Math.abs(startOf(cart) - row.scrollLeft)
+      // En un empate (dos cartuchos que ya no pueden llegar al inicio) se queda el elegido.
+      if (gap < distance - 1 || (Math.abs(gap - distance) <= 1 && cart.dataset.cart === current)) {
+        best = cart
+        distance = gap
+      }
+    }
+    return best
+  }
+
+  row?.addEventListener(
+    'scroll',
+    () => {
+      if (!rowMode.matches) return
+      window.clearTimeout(settleTimer)
+      settleTimer = window.setTimeout(() => select(chosen()?.dataset.cart), 90)
+    },
+    { passive: true },
+  )
+
   carts.forEach((cart, index) => {
-    cart.addEventListener('focus', () => select(cart.dataset.cart))
-    cart.addEventListener('pointerenter', () => {
+    cart.addEventListener('focus', () => {
+      select(cart.dataset.cart)
+      if (rowMode.matches) bringToStart(cart)
+    })
+
+    // Toque: otro cartucho se elige (y en la fila viaja al inicio); el elegido se abre.
+    // (El foco llega antes que el clic, así que se mira el estado al presionar.)
+    let pressedSelected = true
+    cart.addEventListener('pointerdown', () => {
+      pressedSelected = cart.dataset.cart === current
+    })
+    cart.addEventListener('click', (event) => {
+      if (!(rowMode.matches || noHover.matches) || event.detail === 0 || pressedSelected) return
+      event.preventDefault()
+      select(cart.dataset.cart)
+      if (rowMode.matches) bringToStart(cart)
+    })
+
+    cart.addEventListener('pointerenter', (event) => {
+      if (rowMode.matches || event.pointerType !== 'mouse') return
       window.clearTimeout(hoverTimer)
       hoverTimer = window.setTimeout(() => select(cart.dataset.cart), 90)
     })
@@ -158,15 +224,18 @@ const first = projects[0]
       })
     })
 
-    // Flechas: mueven el foco entre cartuchos (en la retícula de 5 columnas, ↑/↓ saltan una fila).
+    // Flechas: mueven el foco entre cartuchos. En la retícula de 3 columnas ↑/↓ saltan una
+    // fila; en la fila deslizable solo cuentan ←/→ y ↑/↓ siguen desplazando la página.
     cart.addEventListener('keydown', (event) => {
-      const columns = window.matchMedia('(min-width: 641px)').matches ? 3 : 2
-      const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[event.key]
+      const keys: Record<string, number> = rowMode.matches
+        ? { ArrowRight: 1, ArrowLeft: -1 }
+        : { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 }
+      const step = keys[event.key]
       if (!step) return
       const next = carts[index + step]
       if (next) {
         event.preventDefault()
-        next.focus()
+        next.focus({ preventScroll: rowMode.matches })
       }
     })
   })

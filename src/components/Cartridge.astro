@@ -16,7 +16,7 @@ const { project, selected = false, compact = false } = Astro.props
     <span class="cart-grip" aria-hidden="true"></span>
     <span class="cart-label">
       <span class="cart-shot">
-        <ProjectShot project={project} widths={[240, 480]} sizes="(min-width: 960px) 170px, 45vw" vt={`shot-${project.slug}`} />
+        <ProjectShot project={project} widths={[240, 480]} sizes="(min-width: 960px) 170px, min(50vw, 230px)" vt={`shot-${project.slug}`} />
         {project.placeholder && <span class="shot-flag">Provisional</span>}
       </span>
       <span class="cart-band">
