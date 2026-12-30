@@ -203,8 +203,12 @@ html {
     transform 0.2s var(--ease-out);
 }
 
-.btn:hover {
-  background: var(--panel-2);
+/* Los estados :hover solo existen con ratón: en pantallas táctiles se quedan pegados
+   después de tocar (el botón primario quedaría en naranja). */
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--panel-2);
+  }
 }
 
 .btn:active {
@@ -223,10 +227,12 @@ html {
   color: var(--panel);
 }
 
-.btn-primary:hover {
-  border-color: var(--hot);
-  background: var(--hot);
-  color: var(--ink-fixed);
+@media (hover: hover) {
+  .btn-primary:hover {
+    border-color: var(--hot);
+    background: var(--hot);
+    color: var(--ink-fixed);
+  }
 }
 
 .btn kbd {
@@ -240,8 +246,10 @@ html {
   cursor: default;
 }
 
-.btn-pending:hover {
-  background: var(--panel);
+@media (hover: hover) {
+  .btn-pending:hover {
+    background: var(--panel);
+  }
 }
 
 .btn-pending small {
@@ -344,9 +352,11 @@ html {
   transition: background-color 0.2s ease;
 }
 
-.strip-nav a:hover {
-  background: var(--panel-2);
-  text-decoration: underline;
+@media (hover: hover) {
+  .strip-nav a:hover {
+    background: var(--panel-2);
+    text-decoration: underline;
+  }
 }
 
 .strip-cv {
@@ -370,8 +380,10 @@ html {
   cursor: pointer;
 }
 
-.strip-theme:hover {
-  background: var(--panel-2);
+@media (hover: hover) {
+  .strip-theme:hover {
+    background: var(--panel-2);
+  }
 }
 
 .strip-theme svg {
@@ -1194,12 +1206,17 @@ html {
 }
 
 .item-uses a {
+  /* Área táctil más alta sin mover el texto (el relleno vertical de un elemento en
+     línea no cambia la altura de la línea). */
+  padding-block: 13px;
   color: var(--bay-ink);
   font-weight: 700;
 }
 
-.item-uses a:hover {
-  color: var(--mustard);
+@media (hover: hover) {
+  .item-uses a:hover {
+    color: var(--mustard);
+  }
 }
 
 .item-none {
@@ -1802,6 +1819,7 @@ html.theme-vt::view-transition-new(root) {
   }
 
   .strip-nav a {
+    flex: 1;
     justify-content: center;
     padding: 0 8px;
   }

@@ -3,6 +3,8 @@ import Icon from './Icon.astro'
 import PixelDeg from './PixelDeg.astro'
 
 const email = 'davenrique15gomezaconcha@gmail.com'
+// En pantallas angostas el correo se parte antes de la @, no a mitad del dominio.
+const [mailUser, mailDomain] = email.split('@')
 const { home = false } = Astro.props
 ---
 
@@ -12,7 +14,7 @@ const { home = false } = Astro.props
     <p class="contact-lede">¿Tienes una vacante o un proyecto? Escríbeme con el contexto y te respondo.</p>
 
     <div class="contact-mail">
-      <a class="contact-address" href={`mailto:${email}`}><Icon name="mail" /> {email}</a>
+      <a class="contact-address" href={`mailto:${email}`}><Icon name="mail" /> {mailUser}<wbr />@{mailDomain}</a>
       <button class="btn btn-primary contact-copy" type="button" data-copy={email}>
         <Icon name="copy" /> <span data-copy-label>Copiar correo</span>
       </button>
