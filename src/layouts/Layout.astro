@@ -1,15 +1,21 @@
 ---
+import '@fontsource/silkscreen/latin-400.css'
+import '@fontsource/silkscreen/latin-700.css'
+import '@fontsource-variable/chivo/wght.css'
+import '@fontsource/chivo-mono/latin-400.css'
+import '@fontsource/chivo-mono/latin-500.css'
 import '../styles/global.css'
 
-const { title, description } = Astro.props
+const { title, description, image = '/og.png' } = Astro.props
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined
+const ogImage = Astro.site ? new URL(image, Astro.site).href : image
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Deg',
   jobTitle: 'Desarrollador full stack',
-  url: canonical,
+  url: Astro.site?.href,
   sameAs: ['https://github.com/Deg028', 'https://www.linkedin.com/in/deg018/'],
 }
 ---
@@ -26,21 +32,19 @@ const person = {
     <meta property="og:locale" content="es_MX" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta name="theme-color" content="#fffaf6" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#cfc6b4" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
-    <!-- Se ejecuta antes de pintar: evita el destello de tema y activa los estilos que requieren JS. -->
+    <!-- Antes de pintar: aplica el tema guardado y marca que hay JS. -->
     <script is:inline>
-      (function () {
+      ;(function () {
         var root = document.documentElement
         root.classList.replace('no-js', 'js')
         var theme = null
@@ -57,24 +61,5 @@ const person = {
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <slot />
-    <script>
-      // Revela los bloques marcados con data-reveal al entrar en pantalla.
-      const items = document.querySelectorAll<HTMLElement>('[data-reveal]')
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue
-              entry.target.classList.add('is-visible')
-              observer.unobserve(entry.target)
-            }
-          },
-          { threshold: 0.12 },
-        )
-        items.forEach((item) => observer.observe(item))
-      } else {
-        items.forEach((item) => item.classList.add('is-visible'))
-      }
-    </script>
   </body>
 </html>

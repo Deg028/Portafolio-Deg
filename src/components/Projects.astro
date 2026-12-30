@@ -1,78 +1,159 @@
 ---
-import projects from '../data/projects.json'
+import { projects, capacity, visibleSlots } from '../lib/projects.js'
+import Cartridge from './Cartridge.astro'
+import ProjectShot from './ProjectShot.astro'
+import Icon from './Icon.astro'
 import ProjectAdmin from './ProjectAdmin.astro'
+
+const free = Array.from({ length: capacity - projects.length }, (_, i) => String(projects.length + i + 1).padStart(2, '0'))
+const first = projects[0]
 ---
 
-<section id="proyectos" class="projects section-shell">
-  <div class="section-heading">
-    <p class="eyebrow">01 / proyectos</p>
-    <h2>Proyectos <span>destacados</span></h2>
-    <p class="section-subtitle">Aplicaciones web y móviles que he construido y publicado. Cada tarjeta enlaza al sitio en vivo o al código en GitHub.</p>
-  </div>
-  {import.meta.env.DEV && <ProjectAdmin />}
-  {
-    projects.length ? (
-      <ul class="project-list">
-        {projects.map((project) => {
-          const primary = project.demo ?? project.repository
-          const cta = project.demo ? 'Ver demo' : 'Ver código'
-          return (
-            <li class="project-card" data-reveal data-cta={cta}>
-              {project.image ? (
-                <img class="project-card-bg" src={project.image} alt="" width="1280" height="800" loading="lazy" decoding="async" />
-              ) : (
-                <div class="project-card-bg project-card-fallback" aria-hidden="true">{project.name.slice(0, 1)}</div>
-              )}
-              <div class="project-card-content">
-                <span class="project-category">{project.category}</span>
-                <h3 class="project-card-title">
-                  <a class="project-card-link" href={primary} target="_blank" rel="noopener noreferrer">{project.name}</a>
-                </h3>
-                <p class="project-card-desc">{project.description}</p>
-                {project.tags?.length > 0 && (
-                  <ul class="project-tags">
-                    {project.tags.map((tag) => <li>{tag}</li>)}
-                  </ul>
-                )}
-                <div class="project-links">
-                  {project.repository && <a href={project.repository} target="_blank" rel="noopener noreferrer">Código en GitHub</a>}
-                  {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer">Sitio en vivo</a>}
-                </div>
-                {import.meta.env.DEV && (
-                  <button type="button" class="project-remove" data-remove-project={project.name}>Quitar del catálogo</button>
-                )}
-              </div>
+<section id="proyectos" class="console" aria-labelledby="bay-title">
+  <div class="bay">
+    <div class="bay-head">
+      <h2 id="bay-title" class="bay-title">Ranura 1 <span>Tarjeta de memoria · Proyectos</span></h2>
+      <p class="bay-hint" aria-hidden="true">Flechas para elegir · <kbd>Enter</kbd> para abrir</p>
+    </div>
+
+    {import.meta.env.DEV && <ProjectAdmin />}
+
+    {
+      projects.length ? (
+        <ul class="bay-grid" role="list">
+          {projects.map((project, index) => (
+            <li>
+              <Cartridge project={project} selected={index === 0} />
             </li>
-          )
-        })}
-      </ul>
-    ) : (
-      <p class="project-empty">Estoy preparando nuevos proyectos. Vuelve pronto.</p>
+          ))}
+          {free.map((number, index) => (
+            <li class:list={['slot-free', { 'slot-free--extra': index > 0, 'slot-free--overflow': projects.length + index >= visibleSlots }]} aria-hidden="true">
+              <span class="slot-num">{number}</span>
+              <span class="slot-label">Libre</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="bay-empty">Estoy preparando nuevos proyectos. Vuelve pronto.</p>
+      )
+    }
+
+    <div class="bay-capacity">
+      <span class="bay-meter" aria-hidden="true" style={`--blocks: ${capacity}`}>
+        {Array.from({ length: capacity }, (_, i) => <i class:list={{ used: i < projects.length }} />)}
+      </span>
+      <p><strong>{projects.length} de {capacity} bloques usados</strong> <span>{capacity - projects.length} libres para lo que sigue</span></p>
+    </div>
+  </div>
+
+  {
+    first && (
+      <div class="screen" aria-live="polite">
+        {projects.map((project, index) => (
+          <article class="preview" data-preview={project.slug} hidden={index !== 0}>
+            <header class="preview-head">
+              <h3 class="preview-title">{project.name}</h3>
+              <p class="preview-block">Bloque {project.number}</p>
+            </header>
+            <a class="preview-shot" href={`/proyectos/${project.slug}/`} tabindex="-1" aria-hidden="true">
+              <ProjectShot project={project} widths={[480, 800, 1200]} sizes="(min-width: 960px) 52vw, 100vw" eager={index === 0} vt={`shot-${project.slug}`} />
+              {project.placeholder && <span class="shot-flag">Imagen provisional</span>}
+            </a>
+            <dl class="preview-spec">
+              <div><dt>Tipo</dt><dd>{project.category}</dd></div>
+              <div><dt>Stack</dt><dd>{project.tags.join(' · ')}</dd></div>
+              {project.proves && <div class="wide"><dt>Demuestra</dt><dd>{project.proves}</dd></div>}
+            </dl>
+            <div class="preview-actions">
+              <a class="btn btn-primary" href={`/proyectos/${project.slug}/`}>Abrir partida <kbd aria-hidden="true">Enter</kbd></a>
+              {project.demo && <a class="btn" href={project.demo} target="_blank" rel="noopener noreferrer">Demo <Icon name="out" /><span class="sr-only"> (se abre en otra pestaña)</span></a>}
+              {project.repository && <a class="btn" href={project.repository} target="_blank" rel="noopener noreferrer">Código <Icon name="out" /><span class="sr-only"> (se abre en otra pestaña)</span></a>}
+            </div>
+            {import.meta.env.DEV && (
+              <button type="button" class="project-remove" data-remove-project={project.name}>Quitar del catálogo</button>
+            )}
+          </article>
+        ))}
+      </div>
     )
   }
-  <div class="card-cursor" id="card-cursor" aria-hidden="true"></div>
 </section>
 
 <script>
-  // Etiqueta que sigue al cursor sobre las tarjetas (solo con ratón, no en pantallas táctiles).
-  const cursor = document.getElementById('card-cursor')
-  if (cursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  // Selección de cartuchos: con ratón o teclado se elige un cartucho y la pantalla muestra su
+  // partida; clic o Enter abre la página del proyecto (el cartucho es un enlace normal).
+  const carts = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-cart]'))
+  const previews = new Map(Array.from(document.querySelectorAll<HTMLElement>('[data-preview]')).map((el) => [el.dataset.preview, el]))
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let current = carts[0]?.dataset.cart
+  let hoverTimer = 0
+
+  function select(slug: string | undefined) {
+    if (!slug || slug === current) return
+    current = slug
+    for (const cart of carts) {
+      const on = cart.dataset.cart === slug
+      cart.classList.toggle('is-selected', on)
+      if (on) {
+        cart.setAttribute('aria-current', 'true')
+        // El cartucho se asienta en su ranura.
+        cart.classList.remove('is-seating')
+        void cart.offsetWidth
+        cart.classList.add('is-seating')
+      } else cart.removeAttribute('aria-current')
+    }
+    for (const [key, preview] of previews) {
+      const on = key === slug
+      preview.hidden = !on
+      if (on && !reduced.matches) {
+        preview.classList.remove('is-entering')
+        void preview.offsetWidth
+        preview.classList.add('is-entering')
+      }
+    }
+  }
+
+  carts.forEach((cart, index) => {
+    cart.addEventListener('focus', () => select(cart.dataset.cart))
+    cart.addEventListener('pointerenter', () => {
+      window.clearTimeout(hoverTimer)
+      hoverTimer = window.setTimeout(() => select(cart.dataset.cart), 90)
+    })
+    cart.addEventListener('pointerleave', () => {
+      window.clearTimeout(hoverTimer)
+      cart.style.removeProperty('--rx')
+      cart.style.removeProperty('--ry')
+      cart.classList.remove('is-tilting')
+    })
+
+    // Inclinación hacia el puntero con un brillo que lo sigue (solo ratón, sin movimiento reducido).
     let frame = 0
-    document.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
-      card.addEventListener('mouseenter', () => {
-        cursor.textContent = card.dataset.cta ?? ''
-        cursor.classList.add('visible')
-      })
-      card.addEventListener('mouseleave', () => cursor.classList.remove('visible'))
-      card.addEventListener('mousemove', (event) => {
-        // Sobre los enlaces secundarios la etiqueta se oculta para no tapar el texto.
-        cursor.classList.toggle('visible', !(event.target as Element).closest('.project-links, .project-remove'))
-        cancelAnimationFrame(frame)
-        frame = requestAnimationFrame(() => {
-          cursor.style.left = `${event.clientX}px`
-          cursor.style.top = `${event.clientY}px`
-        })
+    cart.addEventListener('pointermove', (event) => {
+      if (!fine.matches || reduced.matches) return
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const box = cart.getBoundingClientRect()
+        const x = (event.clientX - box.left) / box.width
+        const y = (event.clientY - box.top) / box.height
+        cart.classList.add('is-tilting')
+        cart.style.setProperty('--ry', `${(x - 0.5) * 16}deg`)
+        cart.style.setProperty('--rx', `${(0.5 - y) * 12}deg`)
+        cart.style.setProperty('--gx', `${x * 100}%`)
+        cart.style.setProperty('--gy', `${y * 100}%`)
       })
     })
-  }
+
+    // Flechas: mueven el foco entre cartuchos (en la retícula de 5 columnas, ↑/↓ saltan una fila).
+    cart.addEventListener('keydown', (event) => {
+      const columns = window.matchMedia('(min-width: 641px)').matches ? 3 : 2
+      const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[event.key]
+      if (!step) return
+      const next = carts[index + step]
+      if (next) {
+        event.preventDefault()
+        next.focus()
+      }
+    })
+  })
 </script>

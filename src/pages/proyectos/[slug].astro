@@ -1,0 +1,88 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Header from '../../components/Header.astro'
+import Footer from '../../components/Footer.astro'
+import Cartridge from '../../components/Cartridge.astro'
+import ProjectShot from '../../components/ProjectShot.astro'
+import Icon from '../../components/Icon.astro'
+import { projects } from '../../lib/projects.js'
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({ params: { slug: project.slug }, props: { index } }))
+}
+
+const { index } = Astro.props
+const project = projects[index]
+const others = projects.filter((_, i) => i !== index)
+
+// Secciones de caso de estudio: solo aparecen cuando el proyecto las tiene en projects.json.
+const story = [
+  { key: 'problem', title: 'El problema' },
+  { key: 'challenge', title: 'La parte difícil' },
+  { key: 'learned', title: 'Qué aprendí' },
+].filter((section) => project[section.key])
+---
+
+<Layout title={`${project.name} | Deg`} description={`${project.name}: ${project.description}`}>
+  <Header />
+  <main id="contenido" class={`game game--${project.label}`}>
+    <a class="game-back" href="/#proyectos"><Icon name="back" /> Volver a proyectos</a>
+
+    <header class="game-head">
+      <h1 class="game-title">{project.name}</h1>
+      <p class="game-lede">{project.description}</p>
+    </header>
+
+    <figure class:list={['game-shot', { 'game-shot--placeholder': project.placeholder }]}>
+      <ProjectShot
+        project={project}
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 1100px) 1040px, 100vw"
+        eager
+        alt={project.placeholder ? `Imagen provisional de ${project.name} (no es una captura de la app)` : `Captura de ${project.name}`}
+        vt={`shot-${project.slug}`}
+      />
+      {project.placeholder && <figcaption>Imagen provisional: las capturas reales de la app llegarán pronto.</figcaption>}
+    </figure>
+
+    <div class="game-body">
+      <dl class="game-spec">
+        <div><dt>Tipo</dt><dd>{project.category}</dd></div>
+        <div><dt>Stack</dt><dd>{project.tags.join(' · ')}</dd></div>
+        {project.proves && <div><dt>Demuestra</dt><dd>{project.proves}</dd></div>}
+      </dl>
+      <div class="game-actions">
+        {project.demo && <a class="btn btn-primary" href={project.demo} target="_blank" rel="noopener noreferrer">Ver sitio en vivo <Icon name="out" /><span class="sr-only"> (se abre en otra pestaña)</span></a>}
+        {project.repository && <a class:list={['btn', { 'btn-primary': !project.demo }]} href={project.repository} target="_blank" rel="noopener noreferrer">Ver código en GitHub <Icon name="out" /><span class="sr-only"> (se abre en otra pestaña)</span></a>}
+      </div>
+      {
+        story.length > 0 && (
+          <div class="game-story">
+            {story.map((section) => (
+              <section>
+                <h2>{section.title}</h2>
+                <p>{project[section.key]}</p>
+              </section>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      others.length > 0 && (
+        <nav class="game-more" aria-labelledby="more-title">
+          <h2 id="more-title" class="section-title">Otras partidas</h2>
+          <ul role="list">
+            {others.map((other) => (
+              <li>
+                <Cartridge project={other} compact />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </main>
+  <Footer />
+</Layout>

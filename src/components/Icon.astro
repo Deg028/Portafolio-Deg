@@ -1,0 +1,16 @@
+---
+// Íconos pixel en una retícula de 16×16, todos con el mismo trazo.
+const { name } = Astro.props
+const paths = {
+  out: 'M7 2h7v7h-2V5.4L6.7 10.7 5.3 9.3 10.6 4H7V2ZM2 4h3v2H4v6h6v-1h2v3H2V4Z',
+  github:
+    'M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v-3h1v-1h1V7h-1V5h-1v1H9V5H7v1H6V5H5v2H4v3h1v1h1v1H4v-1H3v1h1v1h2v2H5v-1H3v-1H2v-2H1V5h1V3h1V2h2V1Z',
+  linkedin: 'M1 1h14v14H1V1Zm2 5v7h2V6H3Zm0-3v2h2V3H3Zm4 3v7h2V9h1V8h1v5h2V7h-1V6H9v1H8V6H7Z',
+  mail: 'M1 3h14v10H1V3Zm2 2v1h1v1h1v1h1v1h4V8h1V7h1V6h1V5h-1v1h-1v1h-1v1H6V7H5V6H4V5H3Zm0 3v3h10V8h-1v1h-1v1H5V9H4V8H3Z',
+  copy: 'M5 1h9v10h-3V9h1V3H7v1H5V1ZM2 5h9v10H2V5Zm2 2v6h5V7H4Z',
+  check: 'M13 3h2v2h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4v-1H3V9H2V8h2v1h1v1h1v1h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3Z',
+  back: 'M6 3h2v2H7v2h7v2H7v2h1v2H6v-1H5v-1H4v-1H3V9H2V7h1V6h1V5h1V4h1V3Z',
+}
+---
+
+<svg class="icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d={paths[name]} fill-rule="evenodd" /></svg>

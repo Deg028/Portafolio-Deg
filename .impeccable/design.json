@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T03:56:35+00:00",
+  "title": "Design System: Deg · Portafolio",
+  "extensions": {
+    "colorMeta": {
+      "console-plastic": {
+        "role": "neutral",
+        "displayName": "Console Plastic",
+        "canonical": "#cfc6b4",
+        "tonalRamp": [
+          "#2a2620",
+          "#4a4438",
+          "#6e6655",
+          "#938a76",
+          "#b3aa96",
+          "#cfc6b4",
+          "#e2dccf",
+          "#f2efe8"
+        ],
+        "darkTheme": "#1c1822"
+      },
+      "plastic-dot": {
+        "role": "neutral",
+        "displayName": "Plastic Dot",
+        "canonical": "#b9ae98",
+        "tonalRamp": [
+          "#28241c",
+          "#463f32",
+          "#665d4b",
+          "#887e68",
+          "#b9ae98",
+          "#cdc4b2",
+          "#e0dacd",
+          "#f1eee7"
+        ],
+        "darkTheme": "#2c2634"
+      },
+      "panel-cream": {
+        "role": "neutral",
+        "displayName": "Panel Cream",
+        "canonical": "#ece5d4",
+        "tonalRamp": [
+          "#2b2820",
+          "#4c473a",
+          "#716a58",
+          "#978f7a",
+          "#bdb5a0",
+          "#d9d1bd",
+          "#ece5d4",
+          "#f7f4ec"
+        ],
+        "darkTheme": "#2a2432"
+      },
+      "panel-cream-pressed": {
+        "role": "neutral",
+        "displayName": "Panel Cream Pressed",
+        "canonical": "#e2d9c4",
+        "tonalRamp": [
+          "#2b271e",
+          "#4b4536",
+          "#6f6852",
+          "#958c74",
+          "#bbb299",
+          "#e2d9c4",
+          "#ede7d9",
+          "#f7f4ec"
+        ],
+        "darkTheme": "#332c3d"
+      },
+      "ink-aubergine": {
+        "role": "primary",
+        "displayName": "Ink Aubergine",
+        "canonical": "#221f2a",
+        "tonalRamp": [
+          "#221f2a",
+          "#37323f",
+          "#4c4555",
+          "#665e70",
+          "#847b8e",
+          "#a59dae",
+          "#c9c3cf",
+          "#ece9ef"
+        ],
+        "darkTheme": "#f1ebdd"
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#4c4555",
+        "tonalRamp": [
+          "#1f1c24",
+          "#37323f",
+          "#4c4555",
+          "#665e70",
+          "#847b8e",
+          "#a59dae",
+          "#c9c3cf",
+          "#ece9ef"
+        ],
+        "darkTheme": "#c3b9cc"
+      },
+      "bay-plum": {
+        "role": "primary",
+        "displayName": "Bay Plum",
+        "canonical": "#3a3046",
+        "tonalRamp": [
+          "#1d1724",
+          "#3a3046",
+          "#4f4260",
+          "#68587c",
+          "#84749a",
+          "#a495b7",
+          "#c6bbd4",
+          "#ebe5f1"
+        ],
+        "darkTheme": "#110e15"
+      },
+      "bay-cell": {
+        "role": "neutral",
+        "displayName": "Bay Cell",
+        "canonical": "#463a55",
+        "tonalRamp": [
+          "#1d1724",
+          "#30283b",
+          "#463a55",
+          "#5e4f71",
+          "#7a6a8f",
+          "#9b8daf",
+          "#c0b5cf",
+          "#e8e2ef"
+        ],
+        "darkTheme": "#1d1824"
+      },
+      "bay-rule": {
+        "role": "neutral",
+        "displayName": "Bay Rule",
+        "canonical": "#6a5a7e",
+        "tonalRamp": [
+          "#1d1724",
+          "#352c41",
+          "#4e4260",
+          "#6a5a7e",
+          "#87789a",
+          "#a698b6",
+          "#c8bdd4",
+          "#ebe5f1"
+        ],
+        "darkTheme": "#4a3f5a"
+      },
+      "bay-ink": {
+        "role": "neutral",
+        "displayName": "Bay Ink",
+        "canonical": "#f3ecdf",
+        "tonalRamp": [
+          "#2b2820",
+          "#4c473a",
+          "#716a58",
+          "#978f7a",
+          "#bdb5a0",
+          "#dcd5c6",
+          "#f3ecdf",
+          "#faf7f1"
+        ],
+        "darkTheme": "#f1ebdd"
+      },
+      "bay-ink-muted": {
+        "role": "neutral",
+        "displayName": "Bay Ink Muted",
+        "canonical": "#c9bdd6",
+        "tonalRamp": [
+          "#1d1724",
+          "#352c41",
+          "#4e4260",
+          "#6a5a7e",
+          "#87789a",
+          "#a698b6",
+          "#c9bdd6",
+          "#ebe5f1"
+        ],
+        "darkTheme": "#b7abc5"
+      },
+      "cart-shell": {
+        "role": "neutral",
+        "displayName": "Cart Shell",
+        "canonical": "#2b2732",
+        "tonalRamp": [
+          "#2b2732",
+          "#3d3846",
+          "#544e5e",
+          "#6d6778",
+          "#888294",
+          "#a6a0b0",
+          "#c7c2cf",
+          "#ebe9ee"
+        ],
+        "darkTheme": "#2e2738"
+      },
+      "cart-shell-edge": {
+        "role": "neutral",
+        "displayName": "Cart Shell Edge",
+        "canonical": "#3d3846",
+        "tonalRamp": [
+          "#211e27",
+          "#3d3846",
+          "#544e5e",
+          "#6d6778",
+          "#888294",
+          "#a6a0b0",
+          "#c7c2cf",
+          "#ebe9ee"
+        ],
+        "darkTheme": "#4a4058"
+      },
+      "label-mustard": {
+        "role": "secondary",
+        "displayName": "Label Mustard",
+        "canonical": "#e3a72f",
+        "tonalRamp": [
+          "#3a2a0a",
+          "#634814",
+          "#8c661d",
+          "#b58426",
+          "#e3a72f",
+          "#ebbf63",
+          "#f3d898",
+          "#faefd6"
+        ],
+        "fixedAcrossThemes": true
+      },
+      "label-teal": {
+        "role": "secondary",
+        "displayName": "Label Teal",
+        "canonical": "#2d7d6f",
+        "tonalRamp": [
+          "#0e2a25",
+          "#1f5c52",
+          "#2d7d6f",
+          "#3f9a8a",
+          "#62b3a5",
+          "#8ecbbf",
+          "#bce0d9",
+          "#e6f3f0"
+        ],
+        "fixedAcrossThemes": true
+      },
+      "label-brick": {
+        "role": "secondary",
+        "displayName": "Label Brick",
+        "canonical": "#c0432f",
+        "tonalRamp": [
+          "#36120c",
+          "#5e2117",
+          "#8a3022",
+          "#c0432f",
+          "#d16a59",
+          "#df9285",
+          "#ecbdb5",
+          "#f8e7e4"
+        ],
+        "fixedAcrossThemes": true
+      },
+      "label-plum": {
+        "role": "secondary",
+        "displayName": "Label Plum",
+        "canonical": "#6b4f8f",
+        "tonalRamp": [
+          "#1e1628",
+          "#3a2b4e",
+          "#523d6f",
+          "#6b4f8f",
+          "#8a72aa",
+          "#a996c3",
+          "#cbbedb",
+          "#ede7f3"
+        ],
+        "fixedAcrossThemes": true
+      },
+      "teal-ink": {
+        "role": "secondary",
+        "displayName": "Teal Ink",
+        "canonical": "#1f5c52",
+        "tonalRamp": [
+          "#0e2a25",
+          "#1f5c52",
+          "#2d7d6f",
+          "#3f9a8a",
+          "#62b3a5",
+          "#7fcbbd",
+          "#bce0d9",
+          "#e6f3f0"
+        ],
+        "darkTheme": "#7fcbbd"
+      },
+      "select-hot": {
+        "role": "tertiary",
+        "displayName": "Select Hot",
+        "canonical": "#ff5a1f",
+        "tonalRamp": [
+          "#3d1406",
+          "#70250b",
+          "#a63711",
+          "#d94816",
+          "#ff5a1f",
+          "#ff8a5e",
+          "#ffb99e",
+          "#ffe6dc"
+        ],
+        "fixedAcrossThemes": true
+      },
+      "contact-gold": {
+        "role": "neutral",
+        "displayName": "Contact Gold",
+        "canonical": "#c9a44a",
+        "tonalRamp": [
+          "#33290f",
+          "#5a481b",
+          "#836a28",
+          "#a98936",
+          "#c9a44a",
+          "#d8bd7a",
+          "#e7d6ab",
+          "#f6efdc"
+        ],
+        "fixedAcrossThemes": true
+      },
+      "paper-fixed": {
+        "role": "neutral",
+        "displayName": "Paper Fixed",
+        "canonical": "#f6f0e2",
+        "tonalRamp": [
+          "#2b2820",
+          "#4c473a",
+          "#716a58",
+          "#978f7a",
+          "#bdb5a0",
+          "#dcd5c6",
+          "#f6f0e2",
+          "#fbf8f2"
+        ],
+        "fixedAcrossThemes": true
+      }
+    },
+    "typographyMeta": {
+      "display-hero": {
+        "displayName": "Display Hero",
+        "purpose": "Project page title; contact title uses clamp(2.2rem, 5vw, 3.6rem)."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Preview title, section titles, strip name, bay title."
+      },
+      "display-sm": {
+        "displayName": "Display Small",
+        "purpose": "Inventory panel title; smallest Silkscreen size."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and UI text, tabular figures site-wide."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Cartridge label titles (two-line clamp) and skill names."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chivo Mono data labels: spec terms, slot numbers, stacks, readouts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bay-recess",
+        "value": "inset 0 3px 0 rgb(0 0 0 / 0.35), inset 0 -2px 0 rgb(255 255 255 / 0.06)",
+        "purpose": "Recessed memory-card bay."
+      },
+      {
+        "name": "cart-edge",
+        "value": "box-shadow: inset 0 0 0 2px var(--shell-edge)",
+        "purpose": "Cartridge shell rim, always on (the only box-shadow on the clipped shell)."
+      },
+      {
+        "name": "cart-rest",
+        "value": "filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.35))",
+        "purpose": "Cartridge at rest, on the unclipped .cart anchor so it follows the notch."
+      },
+      {
+        "name": "cart-lift",
+        "value": "filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.4))",
+        "purpose": "Cartridge hover and focus, with an 8px rise; filter transitions 0.3s ease."
+      },
+      {
+        "name": "cart-selected",
+        "value": "box-shadow: inset 0 0 0 3px var(--hot)",
+        "purpose": "Selected cartridge ring on the shell."
+      },
+      {
+        "name": "cart-focus",
+        "value": "outline: 3px solid var(--bay-ink); outline-offset: 4px",
+        "purpose": "Keyboard focus on the cartridge anchor; distinct from the hot selection ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All physical motion: lift, seat, wipe, rise, view-transition groups."
+      },
+      {
+        "name": "cart-settle",
+        "value": "transform 0.45s var(--ease-out)",
+        "purpose": "Cartridge returning from lift or tilt."
+      },
+      {
+        "name": "cart-tilt",
+        "value": "transform 0.12s linear; rotateY up to 8deg, rotateX up to 6deg, perspective 700px",
+        "purpose": "Pointer-follow tilt with soft-light glare; fine pointer only, off under reduced motion."
+      },
+      {
+        "name": "seat",
+        "value": "0.42s var(--ease-out); transform only: translateY(-10px) to translateY(5px) scale(0.97) to rest",
+        "purpose": "Cartridge dropping into its slot on selection."
+      },
+      {
+        "name": "cart-shadow",
+        "value": "filter 0.3s ease",
+        "purpose": "Cartridge drop-shadow deepening on lift."
+      },
+      {
+        "name": "wipe-in",
+        "value": "0.5s var(--ease-out); clip-path inset(0 0 100% 0) with brightness(1.6) saturate(0.2) to none",
+        "purpose": "Preview screenshot reveal."
+      },
+      {
+        "name": "rise-in",
+        "value": "0.45s var(--ease-out); opacity 0 and translateY(8px) to rest",
+        "purpose": "Preview title and spec entering."
+      },
+      {
+        "name": "control",
+        "value": "0.2s ease",
+        "purpose": "Button and nav background and color changes."
+      },
+      {
+        "name": "theme-shift",
+        "value": "background-color, border-color, color 0.4s ease",
+        "purpose": "Applied only during a theme toggle, then removed."
+      },
+      {
+        "name": "view-transition",
+        "value": "root 0.3s; groups 0.5s var(--ease-out)",
+        "purpose": "Cross-document transition from cartridge label to project screenshot."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.01ms; view transitions off; no lift",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1180px"
+      },
+      {
+        "name": "contact-two-col",
+        "value": "960px"
+      },
+      {
+        "name": "console-stack",
+        "value": "959px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Printed console key for secondary actions (Demo, Codigo, LinkedIn).",
+      "html": "<a class=\"ds-btn\" href=\"#\">Demo <svg class=\"ds-icon\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M9 2h5v5h-2V5.4L7.7 9.7 6.3 8.3 10.6 4H9zM3 4h4v2H4v6h6V9h2v5H2V4z\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--line,#221f2a);border-radius:6px;background:var(--panel,#ece5d4);color:var(--ink,#221f2a);font:600 .95rem/1 \"Chivo Variable\",Chivo,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s ease,transform .2s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:var(--panel-2,#e2d9c4)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--hot,#ff5a1f);outline-offset:3px}.ds-icon{width:14px;height:14px;fill:currentColor}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink key for the main action (Abrir partida); turns hot orange on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Abrir partida <kbd class=\"ds-kbd\">Enter</kbd></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--ink,#221f2a);border-radius:6px;background:var(--ink,#221f2a);color:var(--panel,#ece5d4);font:600 .95rem/1 \"Chivo Variable\",Chivo,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .2s cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{border-color:var(--hot,#ff5a1f);background:var(--hot,#ff5a1f);color:#221f2a}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:3px solid var(--hot,#ff5a1f);outline-offset:3px}.ds-kbd{display:inline-block;padding:0 .35em;border:1.5px solid currentColor;border-radius:4px;font:.75em/1.5 \"Chivo Mono\",ui-monospace,monospace;opacity:.8}"
+    },
+    {
+      "name": "Pending Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Dashed placeholder for an action not yet available (CV).",
+      "html": "<span class=\"ds-btn-pending\" aria-disabled=\"true\">CV en PDF <small>pronto</small></span>",
+      "css": ".ds-btn-pending{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px dashed var(--line,#221f2a);border-radius:6px;background:var(--panel,#ece5d4);color:var(--ink-2,#4c4555);font:600 .95rem/1 \"Chivo Variable\",Chivo,system-ui,sans-serif;cursor:default}.ds-btn-pending small{font:.75rem \"Chivo Mono\",ui-monospace,monospace}"
+    },
+    {
+      "name": "Cartridge",
+      "kind": "card",
+      "refersTo": "cartridge",
+      "description": "Signature project link: notched game-card shell with printed label; lifts on hover, hot ring when selected or focused.",
+      "html": "<a class=\"ds-cart\" href=\"#\"><span class=\"ds-cart-shell\"><span class=\"ds-cart-grip\"></span><span class=\"ds-cart-label\"><span class=\"ds-cart-shot\"></span><span class=\"ds-cart-band\"><span class=\"ds-cart-num\">01</span><span class=\"ds-cart-title\">Pokedex Web</span><span class=\"ds-cart-type\">React · Vite</span></span></span><span class=\"ds-cart-pins\"></span></span></a>",
+      "css": ".ds-cart{position:relative;display:block;width:170px;aspect-ratio:.72;color:#221f2a;text-decoration:none;border-radius:8px;filter:drop-shadow(0 4px 5px rgb(0 0 0/.35));transition:filter .3s ease}.ds-cart:hover,.ds-cart:focus-visible{filter:drop-shadow(0 14px 12px rgb(0 0 0/.4))}.ds-cart:focus-visible{outline:3px solid #f3ecdf;outline-offset:4px}.ds-cart-shell{position:absolute;inset:0;border-radius:8px 8px 10px 10px;background:#2b2732;box-shadow:inset 0 0 0 2px #3d3846;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}.ds-cart:hover .ds-cart-shell,.ds-cart:focus-visible .ds-cart-shell{transform:translateY(-8px)}.ds-cart:active .ds-cart-shell{transform:translateY(0);box-shadow:inset 0 0 0 3px #ff5a1f}.ds-cart-grip{position:absolute;top:5%;left:18%;right:24%;height:5%;background:repeating-linear-gradient(90deg,#3d3846 0 2px,transparent 2px 6px)}.ds-cart-label{position:absolute;top:14%;left:7%;right:7%;bottom:13%;display:grid;grid-template-rows:minmax(42%,1fr) auto;border-radius:4px;background:#e3a72f;overflow:hidden}.ds-cart-shot{margin:5px 5px 0;border-radius:2px;background:#221f2a}.ds-cart-band{display:grid;gap:1px;padding:5px 6px 6px}.ds-cart-num,.ds-cart-type{font:.72rem \"Chivo Mono\",ui-monospace,monospace}.ds-cart-title{font:800 .88rem/1.15 \"Chivo Variable\",Chivo,system-ui,sans-serif}.ds-cart-pins{position:absolute;left:14%;right:14%;bottom:4%;height:5%;background:repeating-linear-gradient(90deg,#c9a44a 0 4px,transparent 4px 7px);opacity:.85}"
+    },
+    {
+      "name": "Free Slot",
+      "kind": "custom",
+      "refersTo": "slot-free",
+      "description": "Empty cartridge silhouette marking remaining capacity.",
+      "html": "<div class=\"ds-slot\"><span class=\"ds-slot-num\">04</span><span class=\"ds-slot-label\">Libre</span></div>",
+      "css": ".ds-slot{position:relative;display:grid;place-items:center;width:170px;aspect-ratio:.72;border:2px dashed #6a5a7e;border-radius:8px;background:#463a55;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}.ds-slot-num{position:absolute;top:6px;left:8px;color:#c9bdd6;font:.72rem \"Chivo Mono\",ui-monospace,monospace}.ds-slot-label{color:#c9bdd6;font:.75rem \"Chivo Mono\",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}"
+    },
+    {
+      "name": "Capacity Meter",
+      "kind": "custom",
+      "description": "Block meter of used and free project slots.",
+      "html": "<div class=\"ds-meter-wrap\"><span class=\"ds-meter\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p><strong>3 de 15 bloques usados</strong> <span>12 libres</span></p></div>",
+      "css": ".ds-meter-wrap{display:grid;gap:10px;padding:16px;background:#3a3046;color:#f3ecdf;font-family:\"Chivo Variable\",Chivo,system-ui,sans-serif}.ds-meter{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}.ds-meter i{height:14px;border:2px solid #6a5a7e;border-radius:2px}.ds-meter i.on{border-color:#e3a72f;background:#e3a72f}.ds-meter-wrap p{display:flex;justify-content:space-between;margin:0;font-size:.95rem}.ds-meter-wrap p span{color:#c9bdd6;font:.8rem \"Chivo Mono\",ui-monospace,monospace}"
+    },
+    {
+      "name": "Spec Row",
+      "kind": "custom",
+      "description": "Registered three-column definition row (Tipo / Stack / Demuestra).",
+      "html": "<dl class=\"ds-spec\"><div><dt>Tipo</dt><dd>Web App</dd></div><div><dt>Stack</dt><dd>React · Vite</dd></div><div><dt>Demuestra</dt><dd>Consumo de una API REST.</dd></div></dl>",
+      "css": ".ds-spec{display:grid;grid-template-columns:.8fr 1.2fr 2fr;margin:0;border-block:2px solid #221f2a;background:#ece5d4;color:#221f2a;font-family:\"Chivo Variable\",Chivo,system-ui,sans-serif}.ds-spec div{padding:10px 14px;border-left:2px solid #221f2a}.ds-spec div:first-child{padding-left:0;border-left:0}.ds-spec dt{color:#1f5c52;font:500 .72rem \"Chivo Mono\",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}.ds-spec dd{margin:2px 0 0;font-size:.95rem}"
+    },
+    {
+      "name": "Profile Strip",
+      "kind": "nav",
+      "description": "Single ruled header bar: identity, role, nav cells and theme switch.",
+      "html": "<header class=\"ds-strip\"><span class=\"ds-strip-name\">Deg</span><nav><a href=\"#\">Proyectos</a><a href=\"#\">Sobre mi</a><a href=\"#\">Contacto</a></nav></header>",
+      "css": ".ds-strip{display:flex;align-items:stretch;justify-content:space-between;border:2px solid #221f2a;border-radius:14px;background:#ece5d4;color:#221f2a;overflow:hidden;font-family:\"Chivo Variable\",Chivo,system-ui,sans-serif}.ds-strip-name{display:flex;align-items:center;padding:10px 20px;font:700 2rem/1 Silkscreen,ui-monospace,monospace;letter-spacing:.04em}.ds-strip nav{display:flex}.ds-strip nav a{display:flex;align-items:center;min-height:48px;padding:0 22px;border-left:2px solid #221f2a;font-weight:700;color:inherit;text-decoration:none;transition:background-color .2s ease}.ds-strip nav a:hover{background:#e2d9c4;text-decoration:underline}.ds-strip nav a:active{background:#cfc6b4}.ds-strip nav a:focus-visible{outline:3px solid #ff5a1f;outline-offset:-3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tarjeta de memoria",
+    "overview": "The site is an original save-game manager. A warm, dot-stippled console plastic is the ground; recessed plum bays hold the work; each project is a game-card cartridge (corner notch, grip ridges, printed label, gold contact strip) that the visitor selects and opens like a saved game. Cream panels sit on the plastic with drawn 2px ink rules, the way a handheld's printed bezel frames its screen. Data reads like a console menu: monospace labels, block meters, slot numbers, \"3 de 15 bloques usados\".\n\nThe retro sensibility comes from Deg's own projects (a Pokédex, a Nintendo fan site, a retro music player), so it is rendered as hardware and inventory, not as pixel-art wallpaper. Silkscreen is the only pixel element besides the hand-built portrait sprite, and it is reserved for headings. The cartridge silhouette is original: no console-maker marks, logos or trade dress. The developer-portfolio defaults (greeting hero, typed role, terminal window, equal card grid) and the earlier red-and-yellow pixel layout are rejected.\n\nMotion is physical and pointer-led: cartridges tilt toward the cursor with a moving label glare, lift on hover, seat into their slot on selection, and the preview screen wipes in. Opening a cartridge runs a cross-document view transition from its label screenshot to the project page screenshot. All of it collapses under reduced motion.",
+    "keyCharacteristics": [
+      "Dot-stippled console plastic ground; cream panels and plum bays as the only two surfaces.",
+      "2px ink rules draw every panel, cell and spec row; borders do the work shadows usually do.",
+      "Cartridges are the signature object: notched game-card silhouettes carrying retro label colors.",
+      "One hot orange exists only for selection and focus.",
+      "Silkscreen for headings, Chivo for reading, Chivo Mono for every data label.",
+      "Light \"console by day\" and dark \"console at night\" share one structure."
+    ],
+    "rules": [
+      {
+        "name": "The One Hot Rule",
+        "body": "#ff5a1f marks only the selected cartridge, the focus outline on ordinary controls, the \"Bloque\" marker and the primary-button hover. Cartridge keyboard focus is a Bay Ink outline so it never reads as selection. If two things on screen are orange and neither is selected or focused, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Label Rule",
+        "body": "Label inks (mustard, teal, brick, plum) and contact gold are fixed across themes, like ink printed on plastic; only the console surfaces and text change between day and night.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bitmap Ceiling Rule",
+        "body": "Silkscreen never sets body, buttons, labels or anything under 1.6rem; below that size the bitmap face stops reading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Menu Label Rule",
+        "body": "Machine data (numbers, stacks, levels, capacity, hints) is Chivo Mono; human sentences are Chivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shadow Follows the Notch Rule",
+        "body": "Never put a drop `box-shadow` on a clip-path-notched element; cast it with `filter: drop-shadow` on an unclipped parent so the shadow keeps the notch.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Only Objects Float Rule",
+        "body": "Panels, buttons and the strip never cast shadows; only cartridges lift off the surface.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw panels with 2px `var(--line)` rules on Panel Cream (#ece5d4) at 14px radius.",
+      "**Do** put the work inside Bay Plum (#3a3046) surfaces and give each new project a label ink from mustard, teal, brick or plum.",
+      "**Do** reserve #ff5a1f for the selected cartridge, focus outlines on ordinary controls and the primary-button hover; cartridge focus uses a 3px Bay Ink outline offset 4px.",
+      "**Do** set every machine-readable value (slot numbers, stacks, levels, counts) in Chivo Mono.",
+      "**Do** keep every cartridge a plain link to its project page so the bay works without JavaScript, and gate tilt and glare behind `(hover: hover) and (pointer: fine)` and reduced motion.",
+      "**Do** use the notched-corner clip for anything that stands for a card, slot or save."
+    ],
+    "donts": [
+      "**Don't** add console-maker logos, marks or trade dress to cartridges; the silhouette stays original.",
+      "**Don't** fall back to a greeting hero, typed role, terminal window or equal card grid, or to the earlier red-and-yellow pixel layout.",
+      "**Don't** set Silkscreen below 1.6rem or use it for body, labels or buttons.",
+      "**Don't** give panels, buttons or the strip drop shadows; only cartridges lift, and their shadow is a `drop-shadow` filter on the anchor, never a box-shadow on the clipped shell.",
+      "**Don't** use the hot orange as decoration or a second accent.",
+      "**Don't** recolor label inks or contact gold per theme."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "73600b88b25870381648ed7853b44c78880cb3ed7e710cc2da0b5cc4bc169c40"
+  }
+}

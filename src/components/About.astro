@@ -1,20 +1,73 @@
 ---
+import { groups, levels } from '../data/skills.js'
+import { projects } from '../lib/projects.js'
+import PixelDeg from './PixelDeg.astro'
+
+// Cada habilidad enlaza a los proyectos del catálogo que la usan.
+function usedIn(skill) {
+  return projects.filter(
+    (project) =>
+      project.tags.some((tag) => skill.tags.includes(tag)) ||
+      (skill.link && [project.repository, project.demo].some((url) => url?.includes(skill.link))),
+  )
+}
 ---
 
-<section id="sobre-mi" class="about section-shell">
-  <div class="about-copy" data-reveal>
-    <p class="eyebrow">03 / sobre mí</p>
-    <h2>Software <span>mantenible.</span></h2>
-    <p>Desarrollo aplicaciones web de principio a fin: interfaz, lógica de servidor y despliegue. Me enfoco en código legible, en entender el problema antes de resolverlo y en entregar versiones que funcionen en producción.</p>
-    <div class="about-tags"><span>Desarrollo web full stack</span><span>Backend y APIs</span><span>Git y despliegue</span><span>Aprendizaje continuo</span></div>
-    <div class="about-links">
-      <a class="button button-primary" href="https://www.linkedin.com/in/deg018/" target="_blank" rel="noopener noreferrer">Ver perfil de LinkedIn <span aria-hidden="true">↗</span></a>
-      <a class="button button-ghost" href="https://github.com/Deg028" target="_blank" rel="noopener noreferrer">Ver GitHub <span aria-hidden="true">↗</span></a>
+<section id="perfil" class="profile" aria-labelledby="perfil-title">
+  <div class="profile-card">
+    <span class="profile-avatar"><PixelDeg /></span>
+    <div class="profile-copy">
+      <h2 id="perfil-title" class="section-title">Sobre mí</h2>
+      <p>
+        Desarrollo aplicaciones web de principio a fin: interfaz, lógica de servidor y despliegue. Me enfoco en código legible, en entender el
+        problema antes de resolverlo y en entregar versiones que funcionen en producción.
+      </p>
+      <dl class="profile-facts">
+        <div><dt>Experiencia</dt><dd>2+ años en desarrollo web</dd></div>
+        <div><dt>Busco</dt><dd>Empleo como desarrollador</dd></div>
+        <div><dt>Proyectos</dt><dd>{projects.length} publicados</dd></div>
+      </dl>
     </div>
   </div>
-  <figure class="quote-box" data-reveal>
-    <span class="quote-mark" aria-hidden="true">“</span>
-    <blockquote><p>Un buen producto empieza por entender el problema, no por escribir la primera línea de código.</p></blockquote>
-    <figcaption class="quote-author">— Deg</figcaption>
-  </figure>
+
+  <div class="inventory" aria-labelledby="inventario-title">
+    <h3 id="inventario-title" class="inventory-title">Inventario técnico</h3>
+    {
+      groups.map((group) => (
+        <div class="inventory-group">
+          <h4>{group.name}</h4>
+          <ul role="list">
+            {group.skills.map((skill) => {
+              const uses = usedIn(skill)
+              return (
+                <li class="item" data-level={skill.level}>
+                  <span class="item-name">{skill.name}</span>
+                  <span class="item-level">
+                    <span class="item-pips" aria-hidden="true"><i /><i /><i /></span>
+                    {levels[skill.level]}
+                  </span>
+                  <span class="item-desc">{skill.description}</span>
+                  <span class="item-uses">
+                    {uses.length ? (
+                      <>
+                        En{' '}
+                        {uses.map((project, i) => (
+                          <>
+                            <a href={`/proyectos/${project.slug}/`}>{project.name}</a>
+                            {i < uses.length - 1 ? ', ' : ''}
+                          </>
+                        ))}
+                      </>
+                    ) : (
+                      <span class="item-none">Aún sin proyecto publicado</span>
+                    )}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
 </section>

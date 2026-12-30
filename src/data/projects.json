@@ -1,27 +1,47 @@
 [
   {
     "name": "Pokédex Web",
+    "slug": "pokedex-web",
     "description": "Pokédex interactiva con estética retro. Busca Pokémon por nombre o número, filtra por generación, escucha música de batalla y cambia entre modo claro y oscuro. Datos en tiempo real desde la PokeAPI.",
+    "proves": "Consumo de una API REST con búsqueda y filtros en tiempo real.",
     "category": "Web App",
-    "tags": ["React", "Vite", "PokeAPI", "CSS"],
+    "tags": [
+      "React",
+      "Vite",
+      "PokeAPI",
+      "CSS"
+    ],
     "image": "/projects/Pokedex.png",
     "repository": "https://github.com/Deg028/Pokedex",
     "demo": "https://pokedeg.netlify.app"
   },
   {
     "name": "Retro Beats",
+    "slug": "retro-beats",
     "description": "Reproductor de música para Android con seis temas visuales retro y modernos, letras sincronizadas, listas de reproducción y resumen de escucha mensual y anual.",
+    "proves": "App móvil en TypeScript con letras sincronizadas, listas y estadísticas de escucha.",
     "category": "App móvil",
-    "tags": ["React Native", "Expo", "TypeScript"],
+    "tags": [
+      "React Native",
+      "Expo",
+      "TypeScript"
+    ],
     "image": "/projects/Retro-Beats-App.png",
     "repository": "https://github.com/Deg028/Retro-Beats-App",
-    "demo": null
+    "demo": null,
+    "placeholder": true
   },
   {
     "name": "Pixelendo",
+    "slug": "pixelendo",
     "description": "Sitio web sobre Nintendo con juegos icónicos, desarrolladores y tienda, con modo claro y oscuro. Maquetación responsive hecha con HTML, CSS y JavaScript.",
+    "proves": "Maquetación responsive y modo oscuro sin frameworks.",
     "category": "Sitio web",
-    "tags": ["HTML", "CSS", "JavaScript"],
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "image": "/projects/Pixelendo-Web.png",
     "repository": "https://github.com/Deg028/Pixelendo-Web",
     "demo": "https://pixelendo-deg.netlify.app"

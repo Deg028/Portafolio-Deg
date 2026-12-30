@@ -1,8 +1,8 @@
 # Portafolio de Deg
 
-Portafolio estático creado con Astro, sin frameworks de interfaz en el navegador. Astro genera toda la página en HTML estático; el tema, el menú, el efecto de escritura y la etiqueta de las tarjetas usan scripts pequeños. Si el JS falla, el contenido y los enlaces siguen funcionando.
+Portafolio estático creado con Astro, sin frameworks de interfaz en el navegador. La interfaz es un gestor de partidas guardadas: cada proyecto es un cartucho en una tarjeta de memoria; al pasar el cursor (o moverse con las flechas) la pantalla muestra su captura, qué demuestra y sus enlaces, y al abrirlo se entra a la página del proyecto (`/proyectos/<slug>/`). Si el JS falla, cada cartucho sigue siendo un enlace normal y todo el contenido es visible.
 
-La interfaz toma como referencia el portafolio [PotatoSlop/portfolio](https://github.com/PotatoSlop/portfolio) (navegación en píldoras con barrido, título grande con efecto de escritura, banco de accesos con borde discontinuo, tarjetas de proyecto con imagen y etiqueta que sigue al cursor, pie curvo) manteniendo la identidad propia: tipografía pixel, paleta rojo/amarillo, escena del desarrollador y modo oscuro.
+El rediseño se planificó con el plugin Impeccable: `PRODUCT.md` (a quién sirve el sitio y qué afirma), `.impeccable/surfaces/` (contrato de dirección visual) y `.impeccable/critique/` (crítica del diseño anterior).
 
 ## Requisitos
 
@@ -52,15 +52,15 @@ El catálogo vive en `src/data/projects.json` y se versiona en Git. Todo lo que 
 
 5. Si el hosting está configurado para desplegar `main`, el `push` publica el cambio para todos; de lo contrario, inicia el despliegue desde la plataforma.
 
-También puedes editar `src/data/projects.json` a mano: cada objeto lleva `name`, `description`, `category`, `tags` (arreglo, puede ser vacío), `image` (ruta en `public/`, por ejemplo `/projects/captura.png`, o `null`), `repository` y `demo` (usa `null` si no aplica, pero debe haber al menos uno).
+También puedes editar `src/data/projects.json` a mano: cada objeto lleva `name`, `slug` (dirección de su página; si falta se genera del nombre), `description`, `proves` (una línea: qué demuestra el proyecto), `category`, `tags` (arreglo, puede ser vacío), `image` (nombre del archivo en `src/assets/projects/`, por ejemplo `captura.png`; también acepta una ruta de `public/` o una URL), `repository` y `demo` (usa `null` si no aplica, pero debe haber al menos uno). Opcionalmente `problem`, `challenge` y `learned` agregan las secciones «El problema», «La parte difícil» y «Qué aprendí» a la página del proyecto.
 
 El panel y el botón «Quitar» no se incluyen en `npm run build`, y la ruta que escribe el archivo (`integrations/projects-dev-api.mjs`) solo existe en el servidor de desarrollo.
 
-Cada proyecto es una tarjeta con su captura de fondo; al pulsarla abre el sitio en vivo (o el repositorio si no hay demo) y los enlaces de abajo permiten elegir. Guarda las capturas en `public/projects/`.
+Cada proyecto es un cartucho que enlaza a su propia página, con la captura, la ficha y los enlaces a demo y código. Guarda las capturas en `src/assets/projects/`: Astro las convierte a AVIF/WebP en varios tamaños al compilar.
 
 ## Habilidades
 
-Los niveles (Básico, Intermedio, Avanzado) se editan en `src/data/skills.js` con `level: 1`, `2` o `3`.
+Las habilidades se agrupan en `src/data/skills.js`. Cada una lleva `level: 1`, `2` o `3` (Básico, Intermedio, Avanzado) y `tags`: las etiquetas de `projects.json` que cuentan como uso, para enlazar la habilidad con los proyectos que la demuestran.
 
 ## Conectar un CMS más adelante
 

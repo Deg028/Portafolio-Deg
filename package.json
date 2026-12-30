@@ -10,6 +10,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/chivo": "^6.0.1",
+    "@fontsource/chivo-mono": "^6.0.1",
+    "@fontsource/silkscreen": "^6.0.0",
     "astro": "^7.4.1"
   },
   "devDependencies": {

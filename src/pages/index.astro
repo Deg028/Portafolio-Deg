@@ -1,23 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Header from '../components/Header.astro'
-import Hero from '../components/Hero.astro'
 import Projects from '../components/Projects.astro'
-import Stack from '../components/Stack.astro'
 import About from '../components/About.astro'
 import Footer from '../components/Footer.astro'
 ---
 
 <Layout
-  title="Deg | Desarrollador Full Stack"
-  description="Portafolio de Deg, desarrollador web full stack. Proyectos, stack tecnológico y contacto."
+  title="Deg | Desarrollador full stack"
+  description="Portafolio de Deg, desarrollador web full stack: proyectos publicados con demo y código, tecnologías y contacto."
 >
-  <Header />
+  <Header home />
   <main id="contenido">
-    <Hero />
+    <h1 class="sr-only">Deg, desarrollador full stack: proyectos</h1>
     <Projects />
-    <Stack />
     <About />
   </main>
-  <Footer />
+  <Footer home />
 </Layout>

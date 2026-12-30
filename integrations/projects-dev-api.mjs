@@ -8,7 +8,22 @@ import { fileURLToPath } from 'node:url'
 
 const dataFile = fileURLToPath(new URL('../src/data/projects.json', import.meta.url))
 const endpoint = '/__projects'
-const limits = { name: 80, description: 400, category: 40, tag: 24, tags: 8, image: 200 }
+const limits = { name: 80, description: 400, category: 40, tag: 24, tags: 8, image: 200, proves: 160, story: 600 }
+
+function slugify(text) {
+  return String(text)
+    .normalize('NFD')
+    .replace(/\p{M}+/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+function optionalText(value, max, label) {
+  const text = String(value ?? '').trim()
+  if (text.length > max) throw new Error(`${label}: máximo ${max} caracteres.`)
+  return text || undefined
+}
 
 function cleanUrl(value) {
   if (value == null || String(value).trim() === '') return null
@@ -40,11 +55,19 @@ function validate(body) {
   if (!repository && !demo) throw new Error('Agrega al menos un enlace: repositorio o demo.')
 
   const image = String(body.image ?? '').trim() || null
-  if (image && (image.length > limits.image || !/^(\/(?!\/)|https?:\/\/)/.test(image))) {
-    throw new Error('La imagen debe ser una ruta de /public (por ejemplo /projects/captura.png) o una URL https.')
+  if (image && (image.length > limits.image || !/^(\/(?!\/)|https?:\/\/|[\w.-]+\.(png|jpe?g|webp|avif)$)/i.test(image))) {
+    throw new Error('La imagen debe ser un archivo de src/assets/projects (por ejemplo captura.png), una ruta de /public o una URL https.')
   }
 
-  return { name, description, category, tags, image, repository, demo }
+  const slug = slugify(body.slug || name)
+  if (!slug) throw new Error('No se pudo generar la dirección del proyecto a partir del nombre.')
+  const proves = optionalText(body.proves, limits.proves, 'Demuestra')
+  const problem = optionalText(body.problem, limits.story, 'El problema')
+  const challenge = optionalText(body.challenge, limits.story, 'La parte difícil')
+  const learned = optionalText(body.learned, limits.story, 'Qué aprendí')
+
+  // Las claves sin valor se omiten para mantener projects.json limpio.
+  return JSON.parse(JSON.stringify({ name, slug, description, proves, category, tags, image, repository, demo, problem, challenge, learned }))
 }
 
 async function readBody(request) {
@@ -79,8 +102,8 @@ export default function projectsDevApi() {
 
             if (request.method === 'POST') {
               const project = validate(await readBody(request))
-              if (projects.some((item) => item.name.toLowerCase() === project.name.toLowerCase())) {
-                return send(response, 409, { error: 'Ya existe un proyecto con ese nombre.' })
+              if (projects.some((item) => item.name.toLowerCase() === project.name.toLowerCase() || (item.slug || slugify(item.name)) === project.slug)) {
+                return send(response, 409, { error: 'Ya existe un proyecto con ese nombre o dirección.' })
               }
               projects.push(project)
             } else if (request.method === 'DELETE') {

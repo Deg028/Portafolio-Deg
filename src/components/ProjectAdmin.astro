@@ -9,14 +9,18 @@
     <label>Nombre<input name="name" required maxlength="80" autocomplete="off" /></label>
     <label>Categoría<input name="category" maxlength="40" placeholder="Web App" autocomplete="off" /></label>
     <label class="wide">Descripción<textarea name="description" required maxlength="400" rows="3"></textarea></label>
+    <label class="wide">Demuestra (una línea: qué prueba este proyecto)<input name="proves" maxlength="160" placeholder="Consumo de una API REST con búsqueda y filtros" autocomplete="off" /></label>
     <label class="wide">Tecnologías (separadas por coma)<input name="tags" placeholder="Astro, React, API REST" autocomplete="off" /></label>
-    <label class="wide">Imagen (ruta en /public o URL, opcional)<input name="image" placeholder="/projects/mi-proyecto.png" autocomplete="off" /></label>
+    <label class="wide">Captura (archivo en src/assets/projects, ruta de /public o URL; opcional)<input name="image" placeholder="mi-proyecto.png" autocomplete="off" /></label>
     <label>Repositorio<input name="repository" type="url" placeholder="https://github.com/usuario/repo" autocomplete="off" /></label>
     <label>Demo en vivo<input name="demo" type="url" placeholder="https://mi-proyecto.netlify.app" autocomplete="off" /></label>
+    <label class="wide">El problema (opcional, para la página del proyecto)<textarea name="problem" maxlength="600" rows="2"></textarea></label>
+    <label class="wide">La parte difícil (opcional)<textarea name="challenge" maxlength="600" rows="2"></textarea></label>
+    <label class="wide">Qué aprendí (opcional)<textarea name="learned" maxlength="600" rows="2"></textarea></label>
     <p id="project-form-status" class="project-form-status wide" role="status"></p>
-    <button class="button button-primary wide" type="submit">Guardar en el catálogo</button>
+    <button class="btn btn-primary wide" type="submit">Guardar en el catálogo</button>
     <p class="project-form-help wide">
-      Se guarda en <code>src/data/projects.json</code>. Para que lo vean todos:
+      Guarda la captura en <code>src/assets/projects/</code> para que se optimice. Se escribe en <code>src/data/projects.json</code>. Para que lo vean todos:
       <code>git add src/data/projects.json</code>, <code>git commit</code> y <code>git push</code>; el hosting publica el cambio.
     </p>
   </form>
